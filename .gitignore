@@ -1,0 +1,5 @@
+patcher/build/
+__pycache__/
+*.exe
+*.zip
+*.jp-new
