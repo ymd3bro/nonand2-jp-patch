@@ -1,5 +1,9 @@
 # 『存在/しない逐夢者：銀葱の森』 非公式 日本語化パッチ
 
+**[ダウンロード](../../releases/latest)** ｜ [使い方](#使い方) ｜ [対応バージョン](#対応バージョン) ｜ [ゲームの Steam ページ](https://store.steampowered.com/app/3942480/)
+
+**English:** Unofficial Japanese translation patch for the Steam game *The NOexistenceN of Morphean Paradox : The Forest of Silver Shallots* (不/存在的逐梦者：银葱之森, app ID 3942480). It translates the dialogue, UI, item and skill descriptions and text images. The game itself is not included. Documentation is in Japanese.
+
 Steam 版『存在/しない逐夢者：銀葱の森』（原題：不/存在的逐梦者：银葱之森 / The NOexistenceN of Morphean Paradox : The Forest of Silver Shallots）を日本語で遊べるようにする、非公式のパッチです。
 
 会話、UI、アイテム・スキル・天賦の説明、メニューの文字画像を日本語にします。
