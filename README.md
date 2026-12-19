@@ -103,6 +103,7 @@ python -I tools\mkpatch.py <元の project_nonmp_Data> <翻訳済みファイル
 - [nonand2-dialog-keys](https://github.com/ymd3bro/nonand2-dialog-keys) … 会話の選択肢を数字キーで選ぶ、キー設定、敵レベルや依頼の推奨Lv の表示などのプラグイン
 - [nonand2-trainer](https://github.com/ymd3bro/nonand2-trainer) … シングルプレイ用のトレーナー
 - [nonand2-inflation](https://github.com/ymd3bro/nonand2-inflation) … HP やダメージをレベルに応じてインフレさせる MOD（試作版）
+- [nonand2-portraits](https://github.com/ymd3bro/nonand2-portraits) … 会話の立ち絵を自分で用意した画像に差し替える MOD（試作版）
 
 ## ライセンスと権利
 
