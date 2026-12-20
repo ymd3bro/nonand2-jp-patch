@@ -52,7 +52,7 @@ static class Program
         int code;
         try
         {
-            if (Console.IsOutputRedirected) Console.OutputEncoding = new UTF8Encoding(false);
+            SetupConsole();
             string mode = null, gameArg = null, patchPath = null;
             for (int i = 0; i < args.Length; i++)
             {
@@ -68,7 +68,7 @@ static class Program
             interactive = mode == null;
             Patch p = LoadPatch(patchPath);
             Body = p.Body;
-            Console.WriteLine(p.Title + "  v" + p.Version);
+            Console.WriteLine(p.Title + "  v" + ToolVersion + (p.Version == ToolVersion ? "" : "（翻訳データ v" + p.Version + "）"));
             Console.WriteLine("対応するゲームのバージョン: Steam ビルド " + p.Build);
             Console.WriteLine();
             string data = FindDataDir(gameArg, interactive);
@@ -79,9 +79,9 @@ static class Program
             Console.WriteLine();
             if (interactive)
             {
-                Console.WriteLine("  1 : 日本語化する");
-                Console.WriteLine("  2 : 元に戻す");
-                Console.WriteLine("  0 : 何もしないで終了");
+                Console.WriteLine("  1 : 日本語化する (install)");
+                Console.WriteLine("  2 : 元に戻す (restore)");
+                Console.WriteLine("  0 : 何もしないで終了 (quit)");
                 Console.Write("番号を入力して Enter > ");
                 string s = (Console.ReadLine() ?? "").Trim();
                 Console.WriteLine();
@@ -97,10 +97,44 @@ static class Program
         if (interactive)
         {
             Console.WriteLine();
-            Console.Write("Enter キーで終了します。");
+            Console.Write("Enter キーで終了します。 (Press Enter to close.) ");
             Console.ReadLine();
         }
+        RestoreConsole();
         return code;
+    }
+
+    // ---------------------------------------------------------------- console
+
+    const string ToolVersion = "1.0.2";   // 配布物のバージョン。翻訳データ（patch.n2jp）のバージョンとは別に持ちます。
+    static Encoding savedOut, savedIn;
+
+    // 日本語版でない Windows（システム ロケールが英語など）では、コンソールのコードページが日本語を
+    // 表示できず、文字がすべて「?」になります。その場合はこのツールが動いている間だけ UTF-8 に切り替えます。
+    static void SetupConsole()
+    {
+        try
+        {
+            if (Console.IsOutputRedirected) { Console.OutputEncoding = new UTF8Encoding(false); return; }
+            int cp = Console.OutputEncoding.CodePage;
+            if (cp == 932 || cp == 65001) return;
+            Encoding o = Console.OutputEncoding;
+            Console.OutputEncoding = new UTF8Encoding(false);
+            savedOut = o;
+            if (!Console.IsInputRedirected)
+            {
+                Encoding i = Console.InputEncoding;
+                Console.InputEncoding = new UTF8Encoding(false);
+                savedIn = i;
+            }
+        }
+        catch (Exception) { }
+    }
+
+    static void RestoreConsole()
+    {
+        try { if (savedIn != null) Console.InputEncoding = savedIn; } catch (Exception) { }
+        try { if (savedOut != null) { Console.Out.Flush(); Console.OutputEncoding = savedOut; } } catch (Exception) { }
     }
 
     sealed class UserError : Exception { public UserError(string m) : base(m) { } }
@@ -194,7 +228,7 @@ static class Program
             dir = dir.Trim().Trim('"');
             if (File.Exists(dir)) dir = Path.GetDirectoryName(dir);
             if (!Directory.Exists(dir)) return null;
-            if (string.Equals(Path.GetFileName(dir.TrimEnd('\\', '/')), DataDirName, StringComparison.OrdinalIgnoreCase)) return Path.GetFullPath(dir);
+            if (string.Equals(Path.GetFileName(dir.TrimEnd('\\', '/')), DataDirName, StringComparison.OrdinalIgnoreCase)) return Path.GetFullPath(dir).TrimEnd('\\', '/');
             string d = Path.Combine(dir, DataDirName);
             return Directory.Exists(d) ? Path.GetFullPath(d) : null;
         }
@@ -309,10 +343,10 @@ static class Program
         string b = pl.Backup != null ? "（元のファイルの控えあり: " + Path.GetFileName(pl.Backup) + "）" : "";
         switch (pl.State)
         {
-            case State.Original: return "元のファイル" + b;
-            case State.Japanese: return "日本語化済み（このバージョン）" + b;
-            case State.Missing: return "ファイルがありません";
-            default: return "このパッチが知らない内容です" + b;
+            case State.Original: return "元のファイル (original)" + b;
+            case State.Japanese: return "日本語化済み（このバージョン） (Japanese)" + b;
+            case State.Missing: return "ファイルがありません (missing)";
+            default: return "このパッチが知らない内容です (unknown)" + b;
         }
     }
 
@@ -392,7 +426,7 @@ static class Program
             File.Delete(built[i]);
         }
         Console.WriteLine();
-        Console.WriteLine("日本語化が完了しました。");
+        Console.WriteLine("日本語化が完了しました。 (Done.)");
         Console.WriteLine("ゲームを起動し、英語や繁體中文で表示される場合は、設定の表示言語で「日本語」を選んでください。");
         Console.WriteLine("元に戻すときは、このツールをもう一度実行して 2 を選びます。");
         return 0;
