@@ -12,6 +12,17 @@ Steam 版『存在/しない逐夢者：銀葱の森』（原題：不/存在的
 
 ## 使い方
 
+**必要なもの**
+
+| 必要なもの | ダウンロード |
+| --- | --- |
+| ゲーム本体（Steam 版） | [Steam ストアページ](https://store.steampowered.com/app/3942480/) |
+| この日本語化パッチ | [Releases](https://github.com/ymd3bro/nonand2-jp-patch/releases/latest) の `nonand2-jp-patch-v*.zip` |
+
+BepInEx は不要です。
+
+**手順**
+
 1. [Releases](../../releases/latest) から `nonand2-jp-patch-v*.zip` をダウンロードして展開します。
 2. ゲームを終了した状態で `Nonand2JP.exe` を実行します。
 3. ゲームのフォルダは自動で探します。見つからないときは、Steam のライブラリでゲームを右クリック →「管理」→「ローカルファイルを閲覧」で開いたフォルダを、ツールの画面にドラッグ＆ドロップして Enter を押してください。
@@ -94,7 +105,7 @@ tools/fixes.json       翻訳済みファイルに追加で当てる用語の修
 powershell -ExecutionPolicy Bypass -File patcher\build.ps1
 ```
 
-パッチデータの作り直し（元のゲームのファイルと、翻訳済みの asset ファイルが必要です）:
+パッチデータの作り直し（[Python 3](https://www.python.org/downloads/windows/) と、元のゲームのファイル、翻訳済みの asset ファイルが必要です）:
 
 ```powershell
 python -I tools\mkpatch.py <元の project_nonmp_Data> <翻訳済みファイルのフォルダ> patch\nonand2_jp.n2jp --fix tools\fixes.json --version 1.0.1 --build-id 25821321
